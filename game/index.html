@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Lanterns — a card duel</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <div>
+        <h1>Tidebound Lanterns</h1>
+        <p>Kindle matching factions. Break the Keeper's light.</p>
+      </div>
+    </div>
+    <div id="match-meta" aria-live="polite"></div>
+    <nav class="top-actions" aria-label="Game actions">
+      <button id="help-btn" type="button">How to play <kbd>H</kbd></button>
+      <button id="sound-btn" type="button">Sound on <kbd>M</kbd></button>
+      <button id="new-btn" type="button">New duel <kbd>N</kbd></button>
+    </nav>
+  </header>
+
+  <main id="layout">
+    <section id="table" aria-label="Card table">
+      <div id="opponent-zone" class="zone opponent"></div>
+      <div id="opponent-board" class="board-row" aria-label="Keeper's creatures"></div>
+
+      <div id="midline">
+        <div id="turn-banner"></div>
+        <div id="kindle-track" title="Factions you have played this turn"></div>
+        <button id="relight-btn" type="button" title="Once per duel: spend 2 lanterns to heal 2 and draw a card">🏮 Relight (2) <kbd>L</kbd></button>
+        <button id="end-turn-btn" type="button">End turn <kbd>Space</kbd></button>
+      </div>
+
+      <div id="player-board" class="board-row" aria-label="Your creatures"></div>
+      <div id="player-zone" class="zone player"></div>
+      <div id="hand" aria-label="Your hand"></div>
+      <p id="hint-line"></p>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="score-panel">
+        <h2>Duel score</h2>
+        <div id="score-body"></div>
+      </section>
+      <section class="panel" id="selected-panel">
+        <h2>Selected card</h2>
+        <div id="selected-body">Click a card in your hand, or press 1–7. Click one of your ready creatures to attack.</div>
+      </section>
+      <section class="panel" id="combo-panel">
+        <h2>Kindle combos</h2>
+        <ul>
+          <li><b class="ember">▲ Ember</b> hits harder when kindled.</li>
+          <li><b class="tide">● Tide</b> freezes and draws.</li>
+          <li><b class="grove">❦ Grove</b> heals and grows.</li>
+          <li>Second card of a faction in one turn gains <b>+1/+1</b> or +1 effect.</li>
+          <li><b>Relight</b> once per duel: 2 lanterns heal 2 and draw.</li>
+        </ul>
+      </section>
+      <section class="panel" id="log-panel">
+        <h2>Battle log</h2>
+        <ol id="battle-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div id="overlay" hidden></div>
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
